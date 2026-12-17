@@ -23,7 +23,6 @@ ENGLISH_PROMPTS = [
     "What is the capital of France?",
     "Write a short story about a small village.",
     "What's the most important thing to remember about machine learning?",
-    "Write a Python function to compute the nth Fibonacci number.",
     "Hello, how are you?",
 ]
 

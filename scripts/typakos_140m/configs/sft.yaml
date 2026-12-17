@@ -51,10 +51,10 @@ sft:
   output_dir: "checkpoints/typakos_140m_sft"
   num_train_epochs: 1.0
   max_steps: -1                 # set > 0 for quick smoke tests
-  per_device_train_batch_size: 16
-  per_device_eval_batch_size: 16
+  per_device_train_batch_size: 48
+  per_device_eval_batch_size: 48
   gradient_accumulation_steps: 1
-  learning_rate: 2e-5
+  learning_rate: 4e-5
   lr_scheduler_type: "cosine"
   warmup_ratio: null             # keep null: transformers 5.x lets warmup_steps win when set
   warmup_steps: 0.1             # fraction of total steps (see ../../../src/pretrain/sft/config.py)

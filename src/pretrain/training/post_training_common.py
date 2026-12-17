@@ -31,7 +31,13 @@ class TrackioCallback(TrainerCallback):
     def on_log(self, args, state, control, logs=None, **kwargs):
         if logs is None or not state.is_world_process_zero:
             return
-        metrics = {k: v for k, v in logs.items() if isinstance(v, (int, float))}
+        # trackio groups metrics by the part before "/", so prefix the keys to get
+        # separate, collapsible train and eval sections in the dashboard.
+        metrics = {
+            f"eval/{k.removeprefix('eval_')}" if k.startswith("eval_") else f"train/{k}": v
+            for k, v in logs.items()
+            if isinstance(v, (int, float))
+        }
         if metrics:
             trackio.log(metrics, step=state.global_step)
 
