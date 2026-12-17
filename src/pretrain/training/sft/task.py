@@ -129,6 +129,9 @@ class SFTTask:
 
         trainer.train()
 
+        # Training is over, so rounding once to bf16 is fine and halves the file.
+        # The checkpoint-* dirs saved during training stay in fp32.
+        trainer.model.to(torch.bfloat16)
         trainer.save_model(config.sft.output_dir)
         trainer.save_state()
 
