@@ -288,8 +288,8 @@ python scripts/typakos_140m/prepare_dpo_data.py
 ### DPO config
 
 [`configs/dpo.yaml`](configs/dpo.yaml) points `trl.DPOTrainer` (via the repo
-root's `dpo.py`) at `alexliap/typakos-140m-it` -- the SFT result, still the
-pre-DPO variant as of writing -- and `data/typakos_dpo_dataset`. Full-parameter
+root's `dpo.py`) at `checkpoints/typakos_140m_sft` (the local output of
+`sft.sh`) and `data/typakos_dpo_dataset`. Full-parameter
 DPO (no LoRA, no separate `ref_model`; TRL derives the reference model
 internally), `dataset_format: "conversational"`, sigmoid loss with `beta:
 0.1`. `adam_beta1`/`adam_beta2`/`adam_epsilon` again match the

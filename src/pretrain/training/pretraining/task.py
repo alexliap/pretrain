@@ -93,7 +93,7 @@ class PretrainTask:
 
             model = AutoModelForCausalLM.from_config(
                 model_config,
-                dtype=torch.bfloat16,
+                dtype=torch.float32,
                 attn_implementation=config.attn_implementation,
             )
         elif resuming:
@@ -118,7 +118,7 @@ class PretrainTask:
             model_config = AutoConfig.from_pretrained(config_source)
             model = AutoModelForCausalLM.from_config(
                 model_config,
-                dtype=torch.bfloat16,
+                dtype=torch.float32,
                 attn_implementation=config.attn_implementation,
             )
         else:
@@ -126,7 +126,7 @@ class PretrainTask:
             model = AutoModelForCausalLM.from_pretrained(
                 config.saved_checkpoint_path,
                 local_files_only=True,
-                torch_dtype=torch.bfloat16,
+                torch_dtype=torch.float32,
             )
             model_config = model.config
 

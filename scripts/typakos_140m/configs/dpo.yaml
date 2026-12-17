@@ -8,13 +8,13 @@ hydra:
   run:
     dir: .
 
-model_name_or_path: "alexliap/typakos-140m-it" # variant before DPO stage
+model_name_or_path: "checkpoints/typakos_140m_sft"  # output of ../sft.sh
 tokenizer_path: null
 
 ref_model_name_or_path: null
 
-# typakos_140m_it's tokenizer already carries chat_template.jinja from the
-# SFT stage, so no override needed.
+# The SFT checkpoint's tokenizer already carries chat_template.jinja, so no
+# override needed.
 chat_template_path: null
 
 attn_implementation: "kernels-community/flash-attn2"

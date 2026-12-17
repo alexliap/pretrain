@@ -3,7 +3,7 @@
 This is a parallel path to :class:`pretrain.training.sft.task.SFTTask`. Rather than the
 hand-rolled Accelerate loop, it delegates the training loop, data collation,
 and reference-model handling to TRL. The model/tokenizer load idiom mirrors
-``SFTTask`` (bf16 + flash-attn kernel) and the LoRA wrapping reuses the same
+``SFTTask`` (fp32 weights + flash-attn kernel) and the LoRA wrapping reuses the same
 ``peft.LoraConfig`` shape as the SFT/pretraining paths.
 """
 
@@ -32,9 +32,12 @@ class DPOTask:
         dpo = cfg.dpo
 
         # Let TRL load the model from the string path with our load-time kwargs
-        # (bf16 + flash-attn kernel), matching the SFT/pretraining loader.
+        # (fp32 weights + flash-attn kernel), matching the SFT loader. Keep the
+        # weights in fp32: at DPO learning rates most updates are too small for
+        # bf16 and get rounded away. `bf16=True` below still runs the
+        # computation in bf16.
         model_init_kwargs = {
-            "dtype": torch.bfloat16,
+            "dtype": torch.float32,
             "attn_implementation": cfg.attn_implementation,
         }
 

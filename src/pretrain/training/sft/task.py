@@ -4,9 +4,9 @@ This is a parallel path to :class:`pretrain.training.pretraining.task.PretrainTa
 Rather than the hand-rolled Accelerate loop, it delegates the training loop,
 data collation, prompt/completion loss masking, and checkpointing to TRL. The
 model/tokenizer
-load idiom mirrors ``PretrainTask._init_model_and_tokenizer`` (bf16 +
-flash-attn kernel) and the LoRA wrapping reuses the same ``peft.LoraConfig``
-shape as the pretraining path.
+load idiom mirrors ``PretrainTask._init_model_and_tokenizer`` (flash-attn
+kernel), except that weights are kept in fp32, and the LoRA wrapping reuses the
+same ``peft.LoraConfig`` shape as the pretraining path.
 """
 
 import torch
@@ -34,9 +34,11 @@ class SFTTask:
         sft = cfg.sft
 
         # Let TRL load the model from the string path with our load-time kwargs
-        # (bf16 + flash-attn kernel), matching the pretraining loader.
+        # (fp32 weights + flash-attn kernel). Keep the weights in fp32: at SFT
+        # learning rates most updates are too small for bf16 and get rounded
+        # away. `bf16=True` below still runs the computation in bf16.
         model_init_kwargs = {
-            "dtype": torch.bfloat16,
+            "dtype": torch.float32,
             "attn_implementation": cfg.attn_implementation,
         }
 
