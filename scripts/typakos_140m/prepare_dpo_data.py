@@ -32,6 +32,9 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 REPO_ID = "openeurollm/Dolci-Instruct-DPO-translated"
+# Pinned: on 2026-09-15 upstream replaced the Greek parquet shards with a
+# different, smaller JSONL whose chosen/rejected are plain strings.
+REVISION = "b231fb0cc857840d4731b180cc910d5f5d1f523e"
 LANGUAGES = ["el", "en"]
 KEEP_COLUMNS = ["prompt", "chosen", "rejected"]
 SEED = 0
@@ -42,7 +45,10 @@ OUTPUT_DIR = Path("data/typakos_dpo_dataset")
 
 def load_language(lang: str, raw_dir: Path) -> Dataset:
     local_dir = download_dataset(
-        REPO_ID, raw_dir / lang, allow_patterns=[f"{lang}/*.parquet"]
+        REPO_ID,
+        raw_dir / lang,
+        revision=REVISION,
+        allow_patterns=[f"{lang}/*.parquet"],
     )
     files = sorted(local_dir.rglob("*.parquet"))
     if not files:
